@@ -1,48 +1,54 @@
 "use client";
 
 import { TracingBeam } from "../ui/tracing-beam";
+import visualai from "../../assets/Projects/visualai.png";
+import yoho from "../../assets/Projects/yoho.png";
+import cortex from "../../assets/Projects/cortex.png";
 import p1 from "../../assets/Projects/p1.png";
-import p3 from "../../assets/Journey/Thread-Talk/t3.png";
 import p2 from "../../assets/Projects/p2.png";
-import p4 from "../../assets/Projects/p3.png";
 
 export function projects() {
   return (
-    <div className="w-screen dark:bg-black dark:bg-dot-white/[0.2] bg-dot-black/[0.2]">
+    <div className="w-full dark:bg-black dark:bg-dot-white/[0.2] bg-dot-black/[0.2]">
       <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black  [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
       <TracingBeam className="px-10 md:px-6">
         <div className="max-w-2xl mx-auto antialiased pt-4 relative">
           {dummyContent.map((item, index) => (
-            <div key={`content-${index}`} className="mb-10">
+            <div
+              key={`content-${index}`}
+              className="mb-12 rounded-2xl border border-neutral-200 bg-white/60 p-6 shadow-sm backdrop-blur-sm dark:border-white/[0.12] dark:bg-neutral-950/60 md:p-8"
+            >
               <h2 className="bg-black text-white rounded-full text-sm w-fit px-4 py-1 mb-4">
                 {item.badge}
               </h2>
 
               <div className="flex flex-row items-center space-x-4 mb-4">
                 <p className="text-xl">{item.title}</p>
-                <a href={item.url} target="_blank">
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="18"
-                    height="18"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                    className="lucide lucide-paperclip hover:text-blue-500"
-                  >
-                    <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
-                  </svg>
-                </a>
+                {item.url && (
+                  <a href={item.url} target="_blank">
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      width="18"
+                      height="18"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className="lucide lucide-paperclip hover:text-blue-500"
+                    >
+                      <path d="m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48" />
+                    </svg>
+                  </a>
+                )}
               </div>
 
               <div className="text-sm  prose prose-sm dark:prose-invert">
                 {item?.image && (
                   <img
                     src={item.image}
-                    alt="blog thumbnail"
+                    alt="project thumbnail"
                     height="1000"
                     width="1000"
                     className="rounded-lg mb-10 object-cover border border-gray-200 shadow-lg"
@@ -59,6 +65,79 @@ export function projects() {
 }
 
 const dummyContent = [
+  {
+    title: "Visual AI",
+    description: (
+      <>
+        <p>
+          <strong>Visual AI</strong> turns raw data into finished reports.
+          Upload a CSV and it automatically scopes the handful of reports worth
+          running, then writes each one with findings, a clear narrative, and
+          interactive charts — no prompts, and no chat window.
+        </p>
+        <br />
+        <p>
+          Under the hood, a LangChain / LangGraph agent pipeline plans and
+          executes the analysis over a FastAPI backend, with Pandas and NumPy
+          crunching the data and PostgreSQL for storage. Reports export to PDF
+          and ZIP, and every run is fully interactive.
+        </p>
+      </>
+    ),
+    badge: "LangChain LangGraph Python Pandas Numpy FastAPI PostgreSQL",
+    image: visualai,
+    url: "https://visualai.bharatrajverma.dev/",
+  },
+  {
+    title: "Yoho",
+    description: (
+      <>
+        <p>
+          <strong>Yoho</strong> is the Creative Ops platform for DTC brands
+          winning on Meta. It unifies planning, content briefing, asset
+          management, ad launching, and creative analytics in a single
+          workspace — plus a built-in creator marketplace — so teams can scale
+          content velocity without the tool sprawl of Drive, Notion, and Ads
+          Manager.
+        </p>
+        <br />
+        <p>
+          Built with Next.js and a Node / Express backend on MongoDB, with
+          Stripe billing, direct Meta Ads integration, Postmark for
+          transactional email, Shopify app development, and deployments across
+          Render and Vercel.
+        </p>
+      </>
+    ),
+    badge:
+      "Next.js Node.js Express MongoDB Stripe MetaAds Postmark Render Vercel ShopifyDev",
+    image: yoho,
+    url: "https://joinyoho.com/",
+  },
+  {
+    title: "Cortex",
+    description: (
+      <>
+        <p>
+          <strong>Cortex</strong> is an AI creative-intelligence engine that
+          analyzes ad creatives at scale. It transcribes and embeds creatives,
+          classifies hooks and messaging angles, and generates company intel,
+          customer personas, and creative briefs — all while tracking token
+          usage and cost per analysis across bulk runs.
+        </p>
+        <br />
+        <p>
+          It runs on a Python / FastAPI backend powered by the Gemini LLM, a
+          vector database with embeddings for semantic search, and LangChain /
+          LangGraph orchestration with LangSmith for observability.
+        </p>
+      </>
+    ),
+    badge:
+      "Python FastAPI GeminiLLM VectorDB Embeddings LangChain LangGraph LangSmith",
+    image: cortex,
+    url: "",
+  },
   {
     title: "NEMSCAF",
     description: (
@@ -137,78 +216,6 @@ const dummyContent = [
       "ReactJs GoogglePlaceAPi GoogleOAuth GoogleGenerativeAI ShadcdnUI AcertinityUI",
     image: p2,
     url: "https://planmytrip-demo.netlify.app/",
-  },
-  {
-    title: "Thread Talk",
-    description: (
-      <>
-        <p>
-          This social media application, developed using the MEAN stack MongoDB,
-          Express.js, Angular, and Node.js and styled with Tailwind CSS, serves
-          as a platform for users to post questions and receive relevant
-          answers. The app fosters a collaborative environment where users can
-          engage with one another by asking and answering queries, ultimately
-          enhancing the knowledge-sharing experience.
-        </p>
-        <br />
-        <p>
-          Users can upvote or downvote answers, helping to highlight the most
-          relevant responses. To ensure a secure environment, registration
-          requires email confirmation, allowing users to receive notifications
-          about updates and new answers to followed questions.
-        </p>
-        <br />
-        <p>
-          The app frontend utilizes Angular for a dynamic user experience, while
-          Node.js and Express.js manage backend operations. MongoDB stores user
-          data and content efficiently. Overall, this platform promotes
-          knowledge sharing and community engagement.
-        </p>
-      </>
-    ),
-    badge: "MEAN: MongoDB ExpressJS AngularJS NodeJS",
-    image: p3,
-    url: "https://github.com/bharatraj1508/ThreadTalk",
-  },
-  {
-    title: "ToDo Trek",
-    description: (
-      <>
-        <p>
-          ToDoTrek is a dynamic web application that empowers users to
-          efficiently manage their tasks through a user-friendly interface. The
-          platform allows users to create tasks, set due dates, and organize
-          their to-do lists effectively, enhancing productivity and time
-          management.
-        </p>
-        <br />
-        <p>
-          A key feature of ToDoTrek is its integration with Google account
-          authentication, which provides users with a seamless sign-up and login
-          experience. This integration ensures a secure environment while
-          allowing users to access their accounts effortlessly across different
-          devices.
-        </p>
-        <br />
-        <p>
-          The application is built using AngularJS for the frontend, providing a
-          responsive and intuitive user interface, while Node.js and Express.js
-          handle backend operations, ensuring efficient task management and data
-          processing. MongoDB is utilized for data storage, enabling the
-          application to handle user data and task information effectively.
-        </p>
-        <br />
-        <p>
-          Overall, ToDoTrek exemplifies the use of modern web development
-          technologies and best practices, showcasing skills in AngularJS,
-          Node.js, Express.js, MongoDB, and user authentication via the Google
-          Developer Console.
-        </p>
-      </>
-    ),
-    badge: "MEAN: MongoDB ExpressJS AngularJS NodeJS Google SignIn",
-    image: p4,
-    url: "https://github.com/bharatraj1508/TodoTrek-frontend",
   },
 ];
 

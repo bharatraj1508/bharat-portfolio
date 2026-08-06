@@ -18,6 +18,34 @@ import n4 from "../../assets/Journey/nemscaf/n4.png";
 const journey = () => {
   const data = [
     {
+      title: "2025 - Present",
+      content: (
+        <div>
+          <p className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal mb-4">
+            Working as a Team Lead at Evolvan in a Senior Full Stack Developer
+            role, leading development and delivery across the stack.
+          </p>
+          <ul className="text-neutral-800 dark:text-neutral-200 text-xs md:text-sm font-normal list-disc pl-5 space-y-2 ">
+            <li className="flex items-start">
+              <span className="mr-2 text-blue-600">•</span>
+              Leading a team of developers, driving architecture decisions and
+              ensuring high-quality, on-time delivery.
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 text-blue-600">•</span>
+              Building and maintaining full stack applications across the
+              front-end and back-end.
+            </li>
+            <li className="flex items-start">
+              <span className="mr-2 text-blue-600">•</span>
+              Mentoring team members and conducting code reviews to uphold best
+              practices.
+            </li>
+          </ul>
+        </div>
+      ),
+    },
+    {
       title: "2024",
       content: (
         <div>
@@ -241,7 +269,7 @@ const journey = () => {
   ];
   return (
     <>
-      <div className="w-screen dark:bg-black dark:bg-dot-white/[0.2] bg-dot-black/[0.2]">
+      <div className="w-full dark:bg-black dark:bg-dot-white/[0.2] bg-dot-black/[0.2]">
         <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black  [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
         <div className="w-full">
           <Timeline data={data} />

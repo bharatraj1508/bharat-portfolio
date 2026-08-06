@@ -63,7 +63,21 @@
   * {
     @apply border-border;
   }
+  html,
   body {
     @apply bg-background text-foreground;
+    /* clip (not hidden) so we don't create a scroll container that breaks
+       position:sticky / framer-motion useScroll effects */
+    overflow-x: clip;
+    max-width: 100%;
+    /* Hide scrollbar (Firefox / legacy Edge) while keeping scroll */
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Hide scrollbar (Chrome, Safari, Edge) */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
   }
 }

@@ -7,7 +7,7 @@ import { IconBrandGithub, IconBrandLinkedin } from "@tabler/icons-react";
 
 export function contactForm() {
   return (
-    <div className="w-screen py-8 dark:bg-black dark:bg-dot-white/[0.2] bg-dot-black/[0.2]">
+    <div className="w-full py-8 dark:bg-black dark:bg-dot-white/[0.2] bg-dot-black/[0.2]">
       <div className="absolute pointer-events-none inset-0 flex items-center justify-center dark:bg-black  [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]"></div>
       <div className="max-w-md w-full mx-auto my-6 border border-gray-200 shadow-lg rounded-none md:rounded-2xl p-4 md:p-8 shadow-input bg-white dark:bg-black">
         <h2 className="font-bold text-xl text-neutral-800 dark:text-neutral-200">
