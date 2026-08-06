@@ -95,10 +95,9 @@ const dummyContent = [
         <p>
           <strong>Yoho</strong> is the Creative Ops platform for DTC brands
           winning on Meta. It unifies planning, content briefing, asset
-          management, ad launching, and creative analytics in a single
-          workspace — plus a built-in creator marketplace — so teams can scale
-          content velocity without the tool sprawl of Drive, Notion, and Ads
-          Manager.
+          management, ad launching, and creative analytics in a single workspace
+          — plus a built-in creator marketplace — so teams can scale content
+          velocity without the tool sprawl of Drive, Notion, and Ads Manager.
         </p>
         <br />
         <p>
@@ -215,7 +214,7 @@ const dummyContent = [
     badge:
       "ReactJs GoogglePlaceAPi GoogleOAuth GoogleGenerativeAI ShadcdnUI AcertinityUI",
     image: p2,
-    url: "https://planmytrip-demo.netlify.app/",
+    url: "https://planmytrip.bharatrajverma.dev/",
   },
 ];
 
