@@ -7,4 +7,4 @@ services:
     container_name: bharat-portfolio
     restart: unless-stopped
     ports:
-      - "3004:3004"
+      - "127.0.0.1:3004:3004"
