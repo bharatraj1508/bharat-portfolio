@@ -1,23 +1,27 @@
-import LandingPage from "./components/pages/landingPage";
-import About from "./components/pages/about";
-import Journey from "./components/pages/journey";
-import ProjectIntro from "./components/pages/projectIntro";
-import Projects from "./components/pages/projects";
-import ContactForm from "./components/pages/contactForm";
-import Outro from "./components/pages/outro";
+import { MotionConfig } from "framer-motion";
+import { Nav } from "./components/sections/Nav";
+import { Hero } from "./components/sections/Hero";
+import { Marquee } from "./components/sections/Marquee";
+import { Foreword } from "./components/sections/Foreword";
+import { Chapters } from "./components/sections/Chapters";
+import { CaseFiles } from "./components/sections/CaseFiles";
+import { Letter } from "./components/sections/Letter";
+import { Outro } from "./components/sections/Outro";
 
-function App() {
+export default function App() {
   return (
-    <>
-      <LandingPage />
-      <About />
-      <Journey />
-      <ProjectIntro />
-      <Projects />
-      <ContactForm />
+    // reducedMotion="user": with the OS setting on, transforms are skipped and only fades remain
+    <MotionConfig reducedMotion="user">
+      <Nav />
+      <main>
+        <Hero />
+        <Marquee />
+        <Foreword />
+        <Chapters />
+        <CaseFiles />
+        <Letter />
+      </main>
       <Outro />
-    </>
+    </MotionConfig>
   );
 }
-
-export default App;
